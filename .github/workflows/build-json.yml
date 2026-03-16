@@ -44,26 +44,26 @@ jobs:
                 java-version: 11
                 distribution: 'temurin'
             - name: Clone cldr-json
-              uses: actions/checkout@v5
+              uses: actions/checkout@v6
               with:
                 ref: ${{ github.event.inputs.git-ref }}
                 path: cldr-json
             - name: Clone cldr
-              uses: actions/checkout@v5
+              uses: actions/checkout@v6
               with:
                 ref: ${{ github.event.inputs.cldr-ref }}
                 lfs: false
                 repository: ${{ github.event.inputs.cldr-repo }}
                 path: cldr
             - name: Cache local Maven repository
-              uses: actions/cache@v4
+              uses: actions/cache@v5
               with:
                   path: ~/.m2/repository
                   key: ${{ runner.os }}-maven-${{ hashFiles('cldr/tools/**/pom.xml') }}
                   restore-keys: |
                       ${{ runner.os }}-maven-
             - name: Clone cldr-staging
-              uses: actions/checkout@v5
+              uses: actions/checkout@v6
               # 'generate' will generate production data in the build script
               if: ${{ github.event.inputs.data-repo != 'generate' }}
               with:
@@ -79,7 +79,7 @@ jobs:
                 chmod a+rx local-config.sh
                 bash cldr-identify.sh | tee ../cldr-identity.txt
             - name: Upload cldr-identity.txt
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: cldr-identity
                   path: ./cldr-identity.txt
@@ -99,7 +99,7 @@ jobs:
                 bash cldr-generate-zip.sh
                 cp PACKAGES.md dist/
             - name: Upload dist
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                 name: cldr-json
                 path: ./cldr-json/dist
